@@ -47,9 +47,10 @@ class PluginTest {
       PluginConfigurator(this).installPluginFromPath(pluginPath)
     }.runIdeWithDriver().useDriverAndCloseIde {
       ideFrame {
+        waitFound(1.minutes)
         openPluginsSettings()
         pluginsSettingsPage {
-          installedTab.click()
+          openInstalledTab()
           searchPluginTextField.text = pluginName
           //This example is here to showcase the use of the DSL
           shouldBe("Plugin is installed") {
