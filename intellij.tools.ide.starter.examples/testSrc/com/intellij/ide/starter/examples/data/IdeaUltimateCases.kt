@@ -21,15 +21,8 @@ object IdeaUltimateCases : TestCaseTemplate(IdeInfo.IdeaUltimate) {
   val MavenSimpleApp = withProject(
     GitHubProject.fromGithub(
       branchName = "master",
-      repoRelativeUrl = "jenkins-docs/simple-java-maven-app"
-    )
-  )
-
-  val GradleQuantumSimple = withProject(
-    GitHubProject.fromGithub(
-      branchName = "master",
-      repoRelativeUrl = "Perfecto-Quantum/Quantum-Starter-Kit.git",
-      commitHash = "1dc6128c115cb41fc442c088174e81f63406fad5"
+      repoRelativeUrl = "jenkins-docs/simple-java-maven-app",
+      commitHash = "d8c45db560796d68a6f4a0906c0b0fcfd81ab75e"
     )
   )
 }

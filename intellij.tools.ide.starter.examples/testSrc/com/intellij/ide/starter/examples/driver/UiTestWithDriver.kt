@@ -7,14 +7,10 @@ import com.intellij.driver.sdk.ui.components.common.toolwindows.projectView
 import com.intellij.ide.starter.config.ConfigurationStorage
 import com.intellij.ide.starter.config.splitMode
 import com.intellij.ide.starter.driver.engine.runIdeWithDriver
+import com.intellij.ide.starter.examples.data.IdeaUltimateCases
 import com.intellij.ide.starter.junit5.hyphenateWithClass
-import com.intellij.ide.starter.models.IdeInfo
-import com.intellij.ide.starter.models.TestCase
-import com.intellij.ide.starter.project.GitHubProject
 import com.intellij.ide.starter.runner.CurrentTestMethod
 import com.intellij.ide.starter.runner.Starter
-import com.intellij.ide.starter.sdk.JdkDownloaderFacade.jdk21
-import com.intellij.tools.ide.starter.product.idea.ultimate.IdeaUltimate
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.params.ParameterizedTest
@@ -36,12 +32,8 @@ class UiTestWithDriver {
     ConfigurationStorage.splitMode(splitMode)
 
     val testContext = Starter
-      .newContext(CurrentTestMethod.hyphenateWithClass() + if (splitMode) "-split" else "", TestCase(IdeInfo.IdeaUltimate, GitHubProject.fromGithub(
-        branchName = "master",
-        repoRelativeUrl = "Perfecto-Quantum/Quantum-Starter-Kit.git",
-        commitHash = "1dc6128c115cb41fc442c088174e81f63406fad5"
-      )))
-      .setupSdk(jdk21.toSdk())
+      .newContext(CurrentTestMethod.hyphenateWithClass() + if (splitMode) "-split" else "",
+        IdeaUltimateCases.GradleJUnitStarter)
       .apply { System.getenv("LICENSE_KEY")?.takeIf { it.isNotBlank() }?.let { setLicense(it) } }
       .prepareProjectCleanImport()
 
@@ -54,20 +46,20 @@ class UiTestWithDriver {
         projectView {
           projectViewTree
             .waitFound()
-            .doubleClickPath("Quantum-Starter-Kit", "src", "main", "java", "com.quantum", "pages", "GooglePage", fullMatch = false)
+            .doubleClickPath("junit-jupiter-starter-gradle", "src", "main", "java", "com.example.project", "Calculator", fullMatch = false)
         }
 
         codeEditor().click()
 
         codeEditor().apply {
           waitFound()
-          goToLine(28)
+          goToLine(13)
 
-          // private QAFExtendedWebElement {caret}searchOption;
-          assertEquals(28, getCaretLine()) { "Cursor at the wrong line" }
+          // p{caret}ublic class Calculator {
+          assertEquals(13, getCaretLine()) { "Cursor at the wrong line" }
 
-          // private QAFExtendedWebElement searchOption;{caret}
-          goToPosition(28, 48)
+          // public class Calculator {{caret}
+          goToPosition(13, 26)
           keyboard {
             enter()
             typeText("// comment line 123")
