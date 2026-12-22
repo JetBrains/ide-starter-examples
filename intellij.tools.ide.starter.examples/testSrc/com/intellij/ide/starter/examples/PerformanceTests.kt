@@ -49,7 +49,7 @@ class PerformanceTests {
   fun openFile() {
     val commandsOpenFile = CommandChain()
       .startProfile("openFile")
-      .openFile("src/main/java/com/quantum/pages/GooglePage.java")
+      .openFile("src/main/java/com/mycompany/app/App.java")
       .stopProfile().exitApp()
     val result = context.runIDE(commands = commandsOpenFile, launchName = "openFile")
 
@@ -62,7 +62,7 @@ class PerformanceTests {
   fun searchEverywhere() {
     val commandsSearch = CommandChain()
       .startProfile("searchEverywhere")
-      .searchEverywhere("symbol", "", "GooglePage", false, true)
+      .searchEverywhere("symbol", "", "getMessage", false, true)
       .stopProfile().exitApp()
     val result = context.runIDE(commands = commandsSearch, launchName = "searchEverywhere")
     val metrics = getMetricsFromSpanAndChildren(result, SpanFilter.nameEquals("searchEverywhere"))
@@ -75,7 +75,7 @@ class PerformanceTests {
     val reloadMavenProject = CommandChain()
       .startProfile("reloadMavenProject")
       .importMavenProject()
-      .checkoutBranch("43b46f36cef25076a8014e247c4fdf4499d924da", "temp")
+      .checkoutBranch("bffd953ff1ea7e0ae32fb7ee2f4b5221d1d96918", "temp")
       .waitForSmartMode()
       .importMavenProject()
       .stopProfile()
@@ -140,8 +140,8 @@ class PerformanceTests {
   @Test
   fun findUsage() {
     val findUsageTest = CommandChain()
-      .openFile("src/main/java/com/quantum/pages/GooglePage.java")
-      .goto(43, 18)
+      .openFile("src/main/java/com/mycompany/app/App.java")
+      .goto(8, 33)
       .startProfile("findUsage")
       .findUsages("").stopProfile().exitApp()
     val result = context.runIDE(commands = findUsageTest, launchName = "findUsages")
@@ -152,8 +152,8 @@ class PerformanceTests {
   @Test
   fun typing() {
     val typingTest = CommandChain()
-      .openFile("src/main/java/com/quantum/pages/GooglePage.java")
-      .goto(32, 1)
+      .openFile("src/main/java/com/mycompany/app/App.java")
+      .goto(15, 5)
       .startProfile("typing")
       .delayType(150, "public void fooBar(String searchKey){}")
       .stopProfile().exitApp()
@@ -165,8 +165,8 @@ class PerformanceTests {
   @Test
   fun completion() {
     val completion = CommandChain()
-      .openFile("src/main/java/com/quantum/pages/GooglePage.java")
-      .goto(34, 17)
+      .openFile("src/main/java/com/mycompany/app/App.java")
+      .goto(13, 16)
       .startProfile("completion")
       .doComplete(1)
       .stopProfile()
